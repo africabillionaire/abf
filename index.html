@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111315">
+<meta name="description" content="A living reference for building editorial webpages on a genuine Müller-Brockmann modular grid — not a decorative one.">
+<title>Müller-Brockmann Grid Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<a href="#main" class="skip-link">Skip to main content</a>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav__brand"><span>M/B</span> Grid Systems</a>
+  <div class="nav__links">
+    <a href="index.html" class="nav__link nav__link--active">Home</a>
+    <a href="principles.html" class="nav__link">Principles</a>
+    <a href="engineering.html" class="nav__link">Engineering</a>
+    <a href="verify.html" class="nav__link">Verify</a>
+    <a href="details.html" class="nav__link">Details</a>
+    <a href="components.html" class="nav__link">Components</a>
+    <a href="creed.html" class="nav__link">Creed</a>
+  </div>
+  <button class="nav__grid-toggle" id="gridToggle" aria-pressed="false">
+    <span class="dot"></span><span class="lbl">Show grid</span>
+  </button>
+  <button class="nav__hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html" class="nav__link nav__link--active">Home</a>
+  <a href="principles.html" class="nav__link">Principles</a>
+  <a href="engineering.html" class="nav__link">Engineering</a>
+  <a href="verify.html" class="nav__link">Verify</a>
+  <a href="details.html" class="nav__link">Details</a>
+  <a href="components.html" class="nav__link">Components</a>
+  <a href="creed.html" class="nav__link">Creed</a>
+</div>
+
+<!-- SPREAD 1: Hero -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="kicker">Josef Müller-Brockmann · 1914–1996</p>
+        </div>
+        <div style="grid-column: 5 / 13;"></div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 9;">
+          <h1 class="masthead">Grid Systems in Graphic Design</h1>
+        </div>
+        <div style="grid-column: 9 / 13;">
+          <p class="lede" style="margin-top: 24px;">The grid system is an aid, not a guarantee. It permits a number of possible uses and each designer can look for a solution appropriate to his personal style.</p>
+          <div style="margin-top: 32px;">
+            <a href="principles.html" class="btn">Explore Principles</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr style="margin-top: 24px;">
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 4;">
+          <p class="numeral">1981</p>
+          <p class="cap">Year of publication</p>
+        </div>
+        <div style="grid-column: 4 / 7;">
+          <p class="numeral">12</p>
+          <p class="cap">Column modular grid</p>
+        </div>
+        <div style="grid-column: 7 / 10;">
+          <p class="numeral">8</p>
+          <p class="cap">Baseline unit (px)</p>
+        </div>
+        <div style="grid-column: 10 / 13;">
+          <p class="numeral">0</p>
+          <p class="cap">Pixel tolerance</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD 2: Quick Overview -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <h2 class="h2b">What Is This?</h2>
+          <p class="body-text lede" style="margin-top: 24px; max-width: 680px;">A living reference for building editorial webpages on a genuine Müller-Brockmann modular grid — not a decorative one. The discipline, the engineering, and the verification.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr style="margin-top: 32px;">
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="cap" style="margin-bottom: 8px;">01</p>
+          <h3 class="h2">Principles</h3>
+          <p class="body-text" style="margin-top: 12px;">The modular grid, baseline rhythm, objective typography, pure palette. The discipline before the code.</p>
+          <a href="principles.html" class="btn btn--accent" style="margin-top: 20px;">Read more</a>
+        </div>
+        <div style="grid-column: 5 / 9;">
+          <p class="cap" style="margin-bottom: 8px;">02</p>
+          <h3 class="h2">Engineering</h3>
+          <p class="body-text" style="margin-top: 12px;">One source of truth. Overlay in the same content box. Subgrid bands. Baseline lock. Optical alignment.</p>
+          <a href="engineering.html" class="btn btn--accent" style="margin-top: 20px;">Read more</a>
+        </div>
+        <div style="grid-column: 9 / 13;">
+          <p class="cap" style="margin-bottom: 8px;">03</p>
+          <h3 class="h2">Verification</h3>
+          <p class="body-text" style="margin-top: 12px;">Don't trust, measure. Column adherence, overlay match, baseline alignment, optical ink — all proven at 0px.</p>
+          <a href="verify.html" class="btn btn--accent" style="margin-top: 20px;">Read more</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD 3: Creed -->
+<section class="spread spread--dark">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 13; text-align: center;">
+          <h2 class="h2b" style="font-size: clamp(28px, 4vw, 48px); max-width: 720px; margin: 0 auto;">A grid you can't toggle on and measure is a mood board, not a system.</h2>
+          <p class="lede" style="margin-top: 24px; color: #999;">Build it from one source of truth. Prove it at 0px. Align the ink.</p>
+          <a href="creed.html" class="btn btn--white" style="margin-top: 32px;">The full creed</a>
+        </div>
+      </div>
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <span>&copy; 2026 Müller-Brockmann Grid Systems</span>
+    <span>Built with one source of truth · Aligned at 0px</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

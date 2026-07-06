@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111315">
+<meta name="description" content="Interface Details — 11 categories of craft for software that feels crafted, not decorated.">
+<title>Interface Details — Müller-Brockmann Grid Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Skip link for accessibility -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav__brand"><span>M/B</span> Grid Systems</a>
+  <div class="nav__links">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="principles.html" class="nav__link">Principles</a>
+    <a href="engineering.html" class="nav__link">Engineering</a>
+    <a href="verify.html" class="nav__link">Verify</a>
+    <a href="details.html" class="nav__link nav__link--active">Details</a>
+    <a href="creed.html" class="nav__link">Creed</a>
+  </div>
+  <button class="nav__grid-toggle" id="gridToggle" aria-pressed="false">
+    <span class="dot"></span><span class="lbl">Show grid</span>
+  </button>
+  <button class="nav__hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html" class="nav__link">Home</a>
+  <a href="principles.html" class="nav__link">Principles</a>
+  <a href="engineering.html" class="nav__link">Engineering</a>
+  <a href="verify.html" class="nav__link">Verify</a>
+  <a href="details.html" class="nav__link nav__link--active">Details</a>
+  <a href="creed.html" class="nav__link">Creed</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+<!-- PAGE HERO -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <p class="kicker">Interface Details</p>
+          <h1 class="masthead" style="margin-top: 16px;">Craft Over Decoration</h1>
+          <p class="lede" style="margin-top: 24px; max-width: 640px;">11 categories of observable rules. Each one a decision that separates software people love from software people tolerate.</p>
+        </div>
+      </div>
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;">
+            <span class="tag tag--accent">Craft over decoration</span>
+            <span class="tag tag--accent">Ambient over obvious</span>
+            <span class="tag tag--accent">Physics over magic</span>
+            <span class="tag tag--accent">Intent over input</span>
+            <span class="tag tag--accent">Consistency over novelty</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 1: ACCESSIBILITY -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr>
+        </div>
+      </div>
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">01 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Accessibility</h2>
+          <p class="body-text" style="margin-top: 12px; color: var(--ink-soft);">Focus rings, keyboard, screen readers, find-in-page.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule">
+            <p class="detail-rule__id">accessibility-1</p>
+            <p class="detail-rule__title">Keep a visible focus ring on every focusable element</p>
+            <p class="body-text">The focus ring is the only landmark keyboard users have. <code style="font-family: 'Space Mono', monospace; background: #eee; padding: 2px 6px;">outline: none</code> with no replacement strands them.</p>
+            <div class="detail-rule__code">:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">accessibility-5</p>
+            <p class="detail-rule__title">Make collapsed content findable with Cmd+F</p>
+            <p class="body-text">Use <code style="font-family: 'Space Mono', monospace; background: #eee; padding: 2px 6px;">hidden="until-found"</code> to keep content visually collapsed but searchable.</p>
+            <div class="detail-rule__code">&lt;details&gt;
+  &lt;summary&gt;Section Title&lt;/summary&gt;
+  &lt;div hidden="until-found"&gt;
+    Content that can be found with Cmd+F
+  &lt;/div&gt;
+&lt;/details&gt;</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">accessibility-7</p>
+            <p class="detail-rule__title">Minimum 44px touch targets</p>
+            <p class="body-text">Extend the target beyond the visible glyph with padding or a pseudo-element.</p>
+            <div class="detail-rule__code">.icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: -12px; /* pushes a 20px icon to a 44px target */
+}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 2: TYPOGRAPHY -->
+<section class="spread spread--dark">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">02 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Typography</h2>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">Text rendering, overflow, truncation, formatting.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">typography-1</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Trim text box spacing</p>
+            <p class="body-text" style="color: #ccc;">Browsers add invisible space above capitals. Trim it for tight components.</p>
+            <div class="detail-rule__code">.button {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}</div>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">typography-2</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Fade and ellipsis on overflow</p>
+            <p class="body-text" style="color: #ccc;">Abrupt clipping reads as broken. Fade the end with a gradient mask.</p>
+            <div class="detail-rule__code">.tab-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  mask-image: linear-gradient(to right, black 80%, transparent);
+}</div>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">typography-5</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Style text selection on brand</p>
+            <p class="body-text" style="color: #ccc;">A custom ::selection color carries the brand into a constant interaction.</p>
+            <div class="detail-rule__code">::selection {
+  background: var(--accent);
+  color: var(--paper);
+}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 3: SCROLL -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">03 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Scroll</h2>
+          <p class="body-text" style="margin-top: 12px; color: var(--ink-soft);">Anchoring, overscroll, scrollbars, edge fades.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule">
+            <p class="detail-rule__id">scroll-2</p>
+            <p class="detail-rule__title">Prevent accidental swipe-back</p>
+            <p class="body-text">Set <code style="font-family: 'Space Mono', monospace; background: #eee; padding: 2px 6px;">overscroll-behavior-x: none</code> on horizontal scroll containers.</p>
+            <div class="detail-rule__code">.carousel {
+  overflow-x: auto;
+  overscroll-behavior-x: none;
+}</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">scroll-3</p>
+            <p class="detail-rule__title">Style the scrollbar to match the surface</p>
+            <p class="body-text">A thin, low-contrast scrollbar recedes until needed.</p>
+            <div class="detail-rule__code">.scroller {
+  scrollbar-width: thin;
+  scrollbar-color: gray transparent;
+}</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">scroll-8</p>
+            <p class="detail-rule__title">Provide a scroll landmark back to the top</p>
+            <p class="body-text">Long pages need a discoverable way back to the top.</p>
+            <div class="detail-rule__code">&lt;button class="scroll-top" aria-label="Back to top"&gt;
+  &uarr;
+&lt;/button&gt;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 4: MOTION -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">04 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Motion</h2>
+          <p class="body-text" style="margin-top: 12px; color: var(--ink-soft);">Transitions, hover states, micro-animations, layout shifts.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule">
+            <p class="detail-rule__id">motion-11</p>
+            <p class="detail-rule__title">Make animations interruptible</p>
+            <p class="body-text">Let a close or cancel fire mid-open instead of queuing behind the animation.</p>
+            <div class="detail-rule__code">/* Run transitions on interruptible properties */
+.modal {
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+.modal.closing {
+  transform: translateY(20px);
+  opacity: 0;
+}</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">motion-16</p>
+            <p class="detail-rule__title">Shake the surface to mark a dead end</p>
+            <p class="body-text">A short horizontal shake is a physical "no" — legible without a message.</p>
+            <div class="detail-rule__code">@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.btn[disabled].clicked {
+  animation: shake 0.4s ease;
+}</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">motion-18</p>
+            <p class="detail-rule__title">Stagger reveals to set event order</p>
+            <p class="body-text">Offset each element by a small delay so they resolve in reading order.</p>
+            <div class="detail-rule__code">.stagger > * {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 5: BUTTON & CONTROL -->
+<section class="spread spread--dark">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">05 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Button & Control</h2>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">Hit areas, cursors, click guards, shortcuts.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">button-1</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Make the hit area larger than the visual element</p>
+            <p class="body-text" style="color: #ccc;">Pad the hit area beyond the glyph rather than bloating the glyph itself.</p>
+            <div class="detail-rule__code">.icon-button {
+  width: 24px;
+  height: 24px;
+  padding: 10px; /* hit area grows, glyph stays 24px */
+}</div>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">button-4</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Guard against duplicate clicks</p>
+            <p class="body-text" style="color: #ccc;">Disable the trigger the instant it fires so a rapid double-click can't submit twice.</p>
+            <div class="detail-rule__code">button.addEventListener("click", async () => {
+  button.disabled = true;
+  try { await submit(); }
+  finally { button.disabled = false; }
+});</div>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">button-5</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Shake a disabled button when clicked</p>
+            <p class="body-text" style="color: #ccc;">A disabled button that ignores clicks feels broken. Shake says "not yet."</p>
+            <div class="detail-rule__code">.btn.is-disabled.clicked {
+  animation: shake 0.2s ease;
+}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 6: FORM -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">06 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Form</h2>
+          <p class="body-text" style="margin-top: 12px; color: var(--ink-soft);">Inputs, keyboards, labels, date pickers, paste, IME.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule">
+            <p class="detail-rule__id">form-1</p>
+            <p class="detail-rule__title">Link every label to its input</p>
+            <p class="body-text">Wire <code style="font-family: 'Space Mono', monospace; background: #eee; padding: 2px 6px;">&lt;label for="id"&gt;</code> to the input's id. It enlarges the hit target and is required for screen readers.</p>
+            <div class="detail-rule__code">&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" type="email" /&gt;</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">form-6</p>
+            <p class="detail-rule__title">Offer paste-from-clipboard near paste-heavy fields</p>
+            <p class="body-text">Add a one-tap paste button beside fields that receive pasted data.</p>
+            <div style="margin-top: 16px;">
+              <label class="form-label" for="demo-paste">Demo: Paste a URL</label>
+              <div class="form-paste-wrap">
+                <input id="demo-paste" class="form-input" type="text" placeholder="Paste here...">
+                <button class="form-paste-btn" type="button">Paste</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">form-8</p>
+            <p class="detail-rule__title">Morph length-limited fields into a live counter</p>
+            <p class="body-text">Render remaining capacity as a glanceable live indicator.</p>
+            <div style="margin-top: 16px;">
+              <label class="form-label" for="demo-counter">Demo: Character counter (max 100)</label>
+              <input id="demo-counter" class="form-input" type="text" data-maxlength="100" placeholder="Start typing...">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 7: LAYOUT -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">07 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Layout</h2>
+          <p class="body-text" style="margin-top: 12px; color: var(--ink-soft);">Border radius, optical alignment, media surfaces.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule">
+            <p class="detail-rule__id">layout-1</p>
+            <p class="detail-rule__title">Match nested border radius to padding</p>
+            <p class="body-text">Concentric corners must stay parallel. Set the inner radius to the outer radius minus the gap.</p>
+            <div class="detail-rule__code">.outer { border-radius: 16px; padding: 4px; }
+.inner { border-radius: 12px; } /* 16 - 4 */</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">layout-3</p>
+            <p class="detail-rule__title">Use an inset ring instead of a border on images</p>
+            <p class="body-text">A semi-transparent inset box-shadow sits inside the bounds and blends with content.</p>
+            <div class="detail-rule__code">img {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">layout-5</p>
+            <p class="detail-rule__title">Style the video player, not just its toolbar</p>
+            <p class="body-text">Blur the poster frame until the stream loads so there's no hard pop-in.</p>
+            <div class="detail-rule__code">video[data-loading] {
+  filter: blur(12px);
+  transition: filter 200ms;
+}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 8: BROWSER & PLATFORM -->
+<section class="spread spread--dark">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">08 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Browser & Platform</h2>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">Favicons, theme colors, URLs, meta tags, PWA.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">browser-1</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Sync theme-color with the page background</p>
+            <p class="body-text" style="color: #ccc;">Match the address bar to the background for a native-like feel.</p>
+            <div class="detail-rule__code">document.querySelector('meta[name="theme-color"]')
+  .setAttribute("content",
+    getComputedStyle(document.body).backgroundColor);</div>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">browser-2</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Ship light/dark favicon variants</p>
+            <p class="body-text" style="color: #ccc;">Serve separate SVGs gated by prefers-color-scheme.</p>
+            <div class="detail-rule__code">&lt;link rel="icon" href="/favicon-light.svg"
+  media="(prefers-color-scheme: light)" /&gt;
+&lt;link rel="icon" href="/favicon-dark.svg"
+  media="(prefers-color-scheme: dark)" /&gt;</div>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">browser-5</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Serialize UI state into the URL</p>
+            <p class="body-text" style="color: #ccc;">Encode filters, search, sort as URL params. The view becomes shareable and bookmarkable.</p>
+            <div class="detail-rule__code">const params = new URLSearchParams({ q: query, sort, view });
+history.replaceState(null, "", `?${params}`);</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 9: CONTENT INTELLIGENCE -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">09 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Content Intelligence</h2>
+          <p class="body-text" style="margin-top: 12px; color: var(--ink-soft);">Smart defaults, context-aware behavior, auto-detection.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule">
+            <p class="detail-rule__id">content-5</p>
+            <p class="detail-rule__title">Make detected data actionable</p>
+            <p class="body-text">Detect addresses, phone numbers, and links and make them tappable.</p>
+            <div class="detail-rule__code">&lt;a href="tel:+14155550123"&gt;(415) 555-0123&lt;/a&gt;
+&lt;a href="https://maps.apple.com/?q=..."&gt;1 Infinite Loop&lt;/a&gt;</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">content-7</p>
+            <p class="detail-rule__title">Offer inline unit conversion</p>
+            <p class="body-text">Detect units and offer conversion to the user's preferred system.</p>
+            <div class="detail-rule__code">text.replace(/(\d+)\u00B0F/g, (m, f) =>
+  `${m} (${Math.round((f - 32) * 5 / 9)}\u00B0C)`);</div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">content-14</p>
+            <p class="detail-rule__title">Live-sync the title to the field being edited</p>
+            <p class="body-text">Reflect edits in the tab title in real time, before save.</p>
+            <div class="detail-rule__code">input.addEventListener('input', e => {
+  document.title = e.target.value;
+});</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 10: FEEDBACK & STATUS -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">10 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Feedback & Status</h2>
+          <p class="body-text" style="margin-top: 12px; color: var(--ink-soft);">Toasts, notifications, status, loading states.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule">
+            <p class="detail-rule__id">toast-2</p>
+            <p class="detail-rule__title">Indicate lifecycle state in one ambient indicator</p>
+            <p class="body-text">Show process state with a small persistent indicator that morphs through stages.</p>
+            <div style="margin-top: 16px; display: flex; gap: 16px;">
+              <span class="status-dot status-dot--loading"></span>
+              <span class="status-dot status-dot--active"></span>
+              <span class="status-dot status-dot--complete"></span>
+            </div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">toast-6</p>
+            <p class="detail-rule__title">Collapse instead of close</p>
+            <p class="body-text">Offer "Collapse" rather than "Close" so content minimizes instead of vanishing.</p>
+            <div class="collapse-panel" style="margin-top: 16px;">
+              <div class="collapse-panel__header" aria-expanded="false">
+                <span>What's New</span>
+                <span>&#9660;</span>
+              </div>
+              <div class="collapse-panel__content">
+                <p class="body-text">This panel collapses instead of closing. The content is still there when you need it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-rule">
+            <p class="detail-rule__id">toast-9</p>
+            <p class="detail-rule__title">Shake on disabled click</p>
+            <p class="body-text">A click on a disabled control must acknowledge the input.</p>
+            <div style="margin-top: 16px;">
+              <button class="btn" disabled style="cursor: not-allowed;">Disabled Button</button>
+              <p class="cap" style="margin-top: 8px;">Click it — it shakes to say "not yet"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 11: EASTER EGG & DELIGHT -->
+<section class="spread spread--dark">
+  <div class="wrap">
+    <div class="grid">
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">11 / 11</p>
+          <h2 class="h2b" style="margin-top: 8px;">Easter Egg & Delight</h2>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">Playful details, hidden features, personality.</p>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">easter-1</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Turn error and 404 pages into delight</p>
+            <p class="body-text" style="color: #ccc;">Treat dead ends as hidden rooms of your site rather than voids.</p>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">easter-3</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Reward the explorer in overlooked corners</p>
+            <p class="body-text" style="color: #ccc;">The least-visited surfaces reach users who explore furthest — exactly the audience worth a surprise.</p>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a;">
+            <p class="detail-rule__id">easter-5</p>
+            <p class="detail-rule__title" style="color: var(--paper);">Make mundane tokens memorable</p>
+            <p class="body-text" style="color: #ccc;">Give throwaway strings a shape worth remembering instead of random characters.</p>
+            <div class="detail-rule__code">const palette = {
+  tomato: "#FF6347",
+  azure: "#007FFF",
+  amber: "#FFBF00"
+};
+const name = pickRandomKey(palette);
+const code = `${name}-${palette[name].slice(1)}`;
+// "azure-007FFF"</div>
+          </div>
+          <div class="detail-rule" style="background: #1a1a1a; margin-top: 24px; text-align: center;">
+            <p class="body-text" style="color: #ccc;">Try the Konami code: <span style="font-family: 'Space Mono', monospace; color: var(--accent);">&uarr; &uarr; &darr; &darr; &larr; &rarr; &larr; &rarr; B A</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- SCROLL TO TOP BUTTON -->
+<button class="scroll-top" aria-label="Back to top">&uarr;</button>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" aria-live="polite"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <span>&copy; 2026 Interface Details</span>
+    <span>Craft over decoration · Ambient over obvious</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

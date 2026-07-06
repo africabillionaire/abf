@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111315">
+<title>Creed — Müller-Brockmann Grid Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav__brand"><span>M/B</span> Grid Systems</a>
+  <div class="nav__links">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="principles.html" class="nav__link">Principles</a>
+    <a href="engineering.html" class="nav__link">Engineering</a>
+    <a href="verify.html" class="nav__link">Verify</a>
+    <a href="details.html" class="nav__link">Details</a>
+    <a href="components.html" class="nav__link">Components</a>
+    <a href="creed.html" class="nav__link nav__link--active">Creed</a>
+  </div>
+  <button class="nav__grid-toggle" id="gridToggle" aria-pressed="false">
+    <span class="dot"></span><span class="lbl">Show grid</span>
+  </button>
+  <button class="nav__hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html" class="nav__link">Home</a>
+  <a href="principles.html" class="nav__link">Principles</a>
+  <a href="engineering.html" class="nav__link">Engineering</a>
+  <a href="verify.html" class="nav__link">Verify</a>
+  <a href="details.html" class="nav__link">Details</a>
+  <a href="components.html" class="nav__link">Components</a>
+  <a href="creed.html" class="nav__link nav__link--active">Creed</a>
+</div>
+
+<!-- CREED HERO -->
+<section class="spread" style="min-height: 80vh; display: flex; align-items: center;">
+  <div class="wrap" style="width: 100%;">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 13; text-align: center;">
+          <p class="kicker" style="margin-bottom: 32px;">The Creed</p>
+          <h1 class="h2b" style="font-size: clamp(32px, 5vw, 72px); max-width: 800px; margin: 0 auto; line-height: 1.1;">A grid you can't toggle on and measure is a mood board, not a system.</h1>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13; text-align: center;">
+          <hr style="margin: 48px auto; max-width: 120px;">
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 2 / 7;">
+          <p class="h2b" style="font-size: 24px;">Build it from one source of truth.</p>
+          <p class="body-text" style="margin-top: 16px;">Every grid parameter lives in CSS variables. Content and overlay read the same values. Never hand-author separately — it drifts.</p>
+        </div>
+        <div style="grid-column: 7 / 12;">
+          <p class="h2b" style="font-size: 24px;">Prove it at 0px.</p>
+          <p class="body-text" style="margin-top: 16px;">Column adherence, overlay match, baseline alignment, optical ink. Four checks, multiple widths, zero tolerance.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13; text-align: center;">
+          <hr style="margin: 48px auto; max-width: 120px;">
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13; text-align: center;">
+          <p class="h2b" style="font-size: clamp(28px, 4vw, 48px);">Align the ink.</p>
+          <p class="lede" style="margin-top: 24px; max-width: 560px; margin-left: auto; margin-right: auto;">Box-on-grid is not ink-on-grid. Large letterforms carry a side-bearing. Measure the visible glyph, nudge the box, land the ink on the line.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREED: The Five Laws -->
+<section class="spread spread--dark">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <p class="folio" style="margin-bottom: 32px;">The Five Laws</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="numeral" style="color: var(--accent); font-size: 48px;">I</p>
+          <h3 class="h2" style="margin-top: 8px;">The Grid Is an Ethic</h3>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">Not decoration. Not a mood board. A discipline that brings constructive thought, legibility, and objective design.</p>
+        </div>
+        <div style="grid-column: 5 / 9;">
+          <p class="numeral" style="color: var(--accent); font-size: 48px;">II</p>
+          <h3 class="h2" style="margin-top: 8px;">One Source of Truth</h3>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">All grid parameters in :root CSS variables. Content and overlay read the same values. Never hand-author separately.</p>
+        </div>
+        <div style="grid-column: 9 / 13;">
+          <p class="numeral" style="color: var(--accent); font-size: 48px;">III</p>
+          <h3 class="h2" style="margin-top: 8px;">Same Content Box</h3>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">The overlay lives inside the same container as the content. Their columns are identical at every width.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr style="border-color: #333; margin: 16px 0;">
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 7;">
+          <p class="numeral" style="color: var(--accent); font-size: 48px;">IV</p>
+          <h3 class="h2" style="margin-top: 8px;">Baseline Is Sacred</h3>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">Leading, margins, padding, media heights — all multiples of the baseline unit. Vertical rhythm makes facing columns line up.</p>
+        </div>
+        <div style="grid-column: 7 / 13;">
+          <p class="numeral" style="color: var(--accent); font-size: 48px;">V</p>
+          <h3 class="h2" style="margin-top: 8px;">Align the Ink</h3>
+          <p class="body-text" style="margin-top: 12px; color: #ccc;">Box-on-grid is not ink-on-grid. Measure the glyph's actualBoundingBoxLeft. Nudge the element so visible ink lands on the line.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <span>&copy; 2026 Müller-Brockmann Grid Systems</span>
+    <span>Built with one source of truth · Aligned at 0px</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

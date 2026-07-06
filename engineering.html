@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111315">
+<title>Engineering — Müller-Brockmann Grid Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav__brand"><span>M/B</span> Grid Systems</a>
+  <div class="nav__links">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="principles.html" class="nav__link">Principles</a>
+    <a href="engineering.html" class="nav__link nav__link--active">Engineering</a>
+    <a href="verify.html" class="nav__link">Verify</a>
+    <a href="details.html" class="nav__link">Details</a>
+    <a href="components.html" class="nav__link">Components</a>
+    <a href="creed.html" class="nav__link">Creed</a>
+  </div>
+  <button class="nav__grid-toggle" id="gridToggle" aria-pressed="false">
+    <span class="dot"></span><span class="lbl">Show grid</span>
+  </button>
+  <button class="nav__hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html" class="nav__link">Home</a>
+  <a href="principles.html" class="nav__link">Principles</a>
+  <a href="engineering.html" class="nav__link nav__link--active">Engineering</a>
+  <a href="verify.html" class="nav__link">Verify</a>
+  <a href="details.html" class="nav__link">Details</a>
+  <a href="components.html" class="nav__link">Components</a>
+  <a href="creed.html" class="nav__link">Creed</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <p class="kicker">02 / The Engineering</p>
+  <h1 class="masthead" style="margin-top: 16px;">Load-Bearing Grid</h1>
+  <p class="lede" style="margin-top: 24px; max-width: 640px;">The grid is not decoration. It must be genuinely load-bearing on the web. One source of truth, verified at 0px.</p>
+</div>
+
+<!-- SPREAD: One Source of Truth -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">§ 2.1</p>
+          <h2 class="h2b" style="margin-top: 8px;">One Source of Truth</h2>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <p class="body-text" style="margin-top: 24px;">Put every grid parameter in <code style="font-family: 'Space Mono', monospace; background: #f5f5f5; padding: 2px 6px; font-size: 14px;">:root</code> CSS variables. Content and the overlay both read these same variables. Never hand-author the overlay separately or it will drift.</p>
+          <div style="background: var(--ink); color: var(--paper); padding: 24px; margin-top: 24px; font-family: 'Space Mono', monospace; font-size: 13px; line-height: 24px; overflow-x: auto;">
+            <span style="color: var(--accent);">:root</span> {<br>
+            &nbsp;&nbsp;<span style="color: #7ec8e3;">--cols</span>: 12;<br>
+            &nbsp;&nbsp;<span style="color: #7ec8e3;">--bl</span>: 8px;<br>
+            &nbsp;&nbsp;<span style="color: #7ec8e3;">--lh</span>: 24px;<br>
+            &nbsp;&nbsp;<span style="color: #7ec8e3;">--gutter</span>: 24px;<br>
+            &nbsp;&nbsp;<span style="color: #7ec8e3;">--margin</span>: 72px;<br>
+            &nbsp;&nbsp;<span style="color: #7ec8e3;">--maxw</span>: 1296px;<br>
+            }
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD: Same Content Box -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">§ 2.2</p>
+          <h2 class="h2b" style="margin-top: 8px;">Same Content Box</h2>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <p class="body-text" style="margin-top: 24px;">The overlay MUST live in the same content box as the content. If the overlay is a full-width sibling of a centered max-width container, the columns no longer share positions at any viewport wider than <code style="font-family: 'Space Mono', monospace; background: #f5f5f5; padding: 2px 6px; font-size: 14px;">--maxw</code>.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+            <div style="border: 2px solid #cc0000; padding: 16px;">
+              <p class="cap" style="color: #cc0000; margin-bottom: 8px;">Wrong</p>
+              <div style="background: #f5f5f5; height: 120px; position: relative;">
+                <div style="position: absolute; inset: 0; background: repeating-linear-gradient(to right, rgba(228,0,43,0.1) 0 20px, transparent 20px 40px);"></div>
+                <div style="position: absolute; left: 20%; right: 20%; top: 20px; bottom: 20px; background: #fff; border: 1px solid #ccc;"></div>
+              </div>
+              <p class="cap" style="margin-top: 8px;">Overlay ≠ content width</p>
+            </div>
+            <div style="border: 2px solid #00aa44; padding: 16px;">
+              <p class="cap" style="color: #00aa44; margin-bottom: 8px;">Right</p>
+              <div style="background: #f5f5f5; height: 120px; position: relative;">
+                <div style="position: absolute; left: 10%; right: 10%; top: 0; bottom: 0; background: repeating-linear-gradient(to right, rgba(228,0,43,0.1) 0 20px, transparent 20px 40px);"></div>
+                <div style="position: absolute; left: 10%; right: 10%; top: 20px; bottom: 20px; background: #fff; border: 1px solid #ccc;"></div>
+              </div>
+              <p class="cap" style="margin-top: 8px;">Overlay shares content box</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD: Subgrid + Baseline -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">§ 2.3</p>
+          <h2 class="h2b" style="margin-top: 8px;">Subgrid Bands</h2>
+        </div>
+        <div style="grid-column: 5 / 9;">
+          <p class="body-text" style="margin-top: 24px;">Don't eyeball spans. Each horizontal band spans all columns and re-exposes them. Children place by column line with <code style="font-family: 'Space Mono', monospace; background: #f5f5f5; padding: 2px 6px; font-size: 14px;">grid-column: start / end</code>.</p>
+        </div>
+        <div style="grid-column: 9 / 13;">
+          <p class="folio" style="margin-bottom: 8px;">§ 2.4</p>
+          <h2 class="h2b" style="margin-top: 8px;">Baseline Lock</h2>
+          <p class="body-text" style="margin-top: 24px;">Every line-height a multiple of the baseline, in px. Every margin and padding a multiple. Media heights = multiples of the leading.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <div style="background: var(--ink); color: var(--paper); padding: 24px; margin-top: 24px; font-family: 'Space Mono', monospace; font-size: 13px; line-height: 24px; overflow-x: auto;">
+            <span style="color: var(--ink-soft);">/* Subgrid band */</span><br>
+            <span style="color: var(--accent);">.band</span> {<br>
+            &nbsp;&nbsp;grid-column: 1 / -1;<br>
+            &nbsp;&nbsp;display: grid;<br>
+            &nbsp;&nbsp;grid-template-columns: <span style="color: #7ec8e3;">subgrid</span>;<br>
+            &nbsp;&nbsp;column-gap: var(--gutter);<br>
+            &nbsp;&nbsp;align-items: start;<br>
+            }<br><br>
+            <span style="color: var(--ink-soft);">/* Children snap to column lines */</span><br>
+            .band > * { grid-column: <span style="color: #7ec8e3;">1 / 6</span>; }<br>
+            .band > *:nth-child(2) { grid-column: <span style="color: #7ec8e3;">6 / 13</span>; }
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD: Optical Alignment -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <p class="folio">§ 2.6</p>
+          <h2 class="h2b" style="margin-top: 8px;">Optical Alignment</h2>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <p class="body-text" style="margin-top: 24px;">A 180px headline whose layout box is exactly on line 1 still looks misaligned against body text, because the letterform's <strong>ink</strong> is inset by its left side-bearing. <strong>Box-on-grid ≠ ink-on-grid.</strong></p>
+          <p class="body-text" style="margin-top: 16px;">At runtime, measure each display glyph's <code style="font-family: 'Space Mono', monospace; background: #f5f5f5; padding: 2px 6px; font-size: 14px;">actualBoundingBoxLeft</code> via canvas, and nudge the element so its visible ink lands on the column line.</p>
+          <div style="background: var(--ink); color: var(--paper); padding: 24px; margin-top: 24px; font-family: 'Space Mono', monospace; font-size: 12px; line-height: 24px; overflow-x: auto;">
+            <span style="color: var(--ink-soft);">// after document.fonts.ready and on resize</span><br>
+            <span style="color: var(--accent);">var</span> cvs = document.<span style="color: #7ec8e3;">createElement</span>(<span style="color: #98c379;">'canvas'</span>);<br>
+            document.<span style="color: #7ec8e3;">querySelectorAll</span>(<span style="color: #98c379;">'.masthead,.numeral,.h2b'</span>)<br>
+            &nbsp;&nbsp;.<span style="color: #7ec8e3;">forEach</span>(<span style="color: var(--accent);">function</span>(el) {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--accent);">var</span> cs = <span style="color: #7ec8e3;">getComputedStyle</span>(el);<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--accent);">var</span> ch = el.textContent.trim()[0];<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;ctx.font = cs.fontSize + <span style="color: #98c379;">' '</span> + cs.fontFamily;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--accent);">var</span> abl = ctx.<span style="color: #7ec8e3;">measureText</span>(ch)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.actualBoundingBoxLeft;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--accent);">if</span> (isFinite(abl))<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;el.style.marginLeft = abl + <span style="color: #98c379;">'px'</span>;<br>
+            &nbsp;&nbsp;});
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <span>&copy; 2026 Müller-Brockmann Grid Systems</span>
+    <span>Built with one source of truth · Aligned at 0px</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

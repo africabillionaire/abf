@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111315">
+<title>Verify — Müller-Brockmann Grid Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav__brand"><span>M/B</span> Grid Systems</a>
+  <div class="nav__links">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="principles.html" class="nav__link">Principles</a>
+    <a href="engineering.html" class="nav__link">Engineering</a>
+    <a href="verify.html" class="nav__link nav__link--active">Verify</a>
+    <a href="details.html" class="nav__link">Details</a>
+    <a href="components.html" class="nav__link">Components</a>
+    <a href="creed.html" class="nav__link">Creed</a>
+  </div>
+  <button class="nav__grid-toggle" id="gridToggle" aria-pressed="false">
+    <span class="dot"></span><span class="lbl">Show grid</span>
+  </button>
+  <button class="nav__hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav__mobile" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html" class="nav__link">Home</a>
+  <a href="principles.html" class="nav__link">Principles</a>
+  <a href="engineering.html" class="nav__link">Engineering</a>
+  <a href="verify.html" class="nav__link nav__link--active">Verify</a>
+  <a href="details.html" class="nav__link">Details</a>
+  <a href="components.html" class="nav__link">Components</a>
+  <a href="creed.html" class="nav__link">Creed</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <p class="kicker">03 / Verification</p>
+  <h1 class="masthead" style="margin-top: 16px;">Don't Trust, Measure</h1>
+  <p class="lede" style="margin-top: 24px; max-width: 600px;">Render with headless Chrome and assert at several viewport widths. A clean run: col=0px overlay=0px baseline≤4px ink=0px → PASS.</p>
+</div>
+
+<!-- SPREAD: Check 1 & 2 -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 7;">
+          <div class="feature-card">
+            <p class="feature-card__number">01</p>
+            <h2 class="h2">Column Adherence</h2>
+            <p class="body-text" style="margin-top: 16px;">Every placed element's left edge snaps to a column start and right edge to a column end. Tolerance: ~0px.</p>
+            <p class="body-text" style="margin-top: 12px;">Build BOTH the column-start set and column-end set. A grid item spanning "to line N" ends at the far side of the gutter — naive single-edge math falsely reports a one-gutter error.</p>
+          </div>
+        </div>
+        <div style="grid-column: 7 / 13;">
+          <div class="feature-card">
+            <p class="feature-card__number">02</p>
+            <h2 class="h2">Overlay Match</h2>
+            <p class="body-text" style="margin-top: 16px;">Each guide column rect equals the computed column rect. The overlay IS the content grid. Zero drift at every viewport width.</p>
+            <p class="body-text" style="margin-top: 12px;">Tested at widths both greater and less than the content max-width to catch centered-container drift.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr style="margin-top: 16px;">
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 7;">
+          <div class="feature-card">
+            <p class="feature-card__number">03</p>
+            <h2 class="h2">Baseline Alignment</h2>
+            <p class="body-text" style="margin-top: 16px;">Text tops modulo the baseline are approximately zero. Tolerance: half a baseline unit. The leading does the real work; the box-top is a proxy.</p>
+          </div>
+        </div>
+        <div style="grid-column: 7 / 13;">
+          <div class="feature-card">
+            <p class="feature-card__number">04</p>
+            <h2 class="h2">Optical Ink</h2>
+            <p class="body-text" style="margin-top: 16px;">Each display element's visible ink-left equals its own column line. Measured with canvas actualBoundingBoxLeft using the loaded font. Not always line 1 — headlines can start on any column.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD: Viewport widths -->
+<section class="spread">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <hr>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 5;">
+          <h2 class="h2b">Test Widths</h2>
+        </div>
+        <div style="grid-column: 5 / 13;">
+          <p class="body-text" style="margin-top: 24px;">Verify at several widths including both greater and less than the content max-width. This catches the centered-container drift bug where the overlay and content diverge.</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 4;">
+          <p class="numeral" style="font-size: 48px;">1440</p>
+          <p class="cap">Wide desktop</p>
+        </div>
+        <div style="grid-column: 4 / 7;">
+          <p class="numeral" style="font-size: 48px;">1180</p>
+          <p class="cap">Standard desktop</p>
+        </div>
+        <div style="grid-column: 7 / 10;">
+          <p class="numeral" style="font-size: 48px;">900</p>
+          <p class="cap">Narrow desktop</p>
+        </div>
+        <div style="grid-column: 10 / 13;">
+          <p class="numeral" style="font-size: 48px;">768</p>
+          <p class="cap">Tablet</p>
+        </div>
+      </div>
+
+      <div class="band">
+        <div style="grid-column: 1 / 13;">
+          <div style="background: var(--ink); color: var(--paper); padding: 24px; margin-top: 24px; font-family: 'Space Mono', monospace; font-size: 13px; line-height: 24px; overflow-x: auto;">
+            <span style="color: var(--ink-soft);"># Run the verification</span><br>
+            CHROME=/path/to/chrome \<br>
+            PUP=/path/to/puppeteer-core \<br>
+            node verify_grid.js index.html \<br>
+            &nbsp;&nbsp;--widths=<span style="color: #7ec8e3;">1440,1180,900,768</span><br><br>
+            <span style="color: var(--ink-soft);"># Output</span><br>
+            [<span style="color: #98c379;">PASS</span>] vw=1440&nbsp; col=<span style="color: #98c379;">0px</span> overlay=<span style="color: #98c379;">0px</span> baseline=<span style="color: #98c379;">2px</span> ink=<span style="color: #98c379;">0px</span><br>
+            [<span style="color: #98c379;">PASS</span>] vw=1180&nbsp; col=<span style="color: #98c379;">0px</span> overlay=<span style="color: #98c379;">0px</span> baseline=<span style="color: #98c379;">0px</span> ink=<span style="color: #98c379;">0px</span><br>
+            [<span style="color: #98c379;">PASS</span>] vw=900&nbsp;&nbsp; col=<span style="color: #98c379;">0px</span> overlay=<span style="color: #98c379;">0px</span> baseline=<span style="color: #98c379;">4px</span> ink=<span style="color: #98c379;">0px</span><br><br>
+            GRID VERIFY: <span style="color: #98c379;">PASS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="guides" aria-hidden="true">
+      <div class="cols"></div><div class="rows"></div>
+      <div class="mline l"></div><div class="mline r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <span>&copy; 2026 Müller-Brockmann Grid Systems</span>
+    <span>Built with one source of truth · Aligned at 0px</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
